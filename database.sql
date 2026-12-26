@@ -1,0 +1,12 @@
+CREATE TABLE login (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) UNIQUE, password VARCHAR(255), role VARCHAR(20), status VARCHAR(20) DEFAULT 'active');
+CREATE TABLE staff (staff_id INT AUTO_INCREMENT PRIMARY KEY, login_id INT, staff_name VARCHAR(100), mobile VARCHAR(15), email VARCHAR(100), address TEXT, salary DECIMAL(10,2) DEFAULT 0, joining_date DATE NULL, photo VARCHAR(255) DEFAULT '');
+CREATE TABLE floor (floor_id INT AUTO_INCREMENT PRIMARY KEY, floor_name VARCHAR(50), total_slots INT, available_slots INT, vehicle_type VARCHAR(20), floor_status VARCHAR(20));
+CREATE TABLE slot (slot_id INT AUTO_INCREMENT PRIMARY KEY, floor_id INT, slot_name VARCHAR(30), status VARCHAR(20) DEFAULT 'Available');
+CREATE TABLE price (price_id INT AUTO_INCREMENT PRIMARY KEY, vehicle_type VARCHAR(20), charge_type VARCHAR(20), price DECIMAL(10,2), status VARCHAR(20) DEFAULT 'Active');
+CREATE TABLE vehicle_entry (id INT AUTO_INCREMENT PRIMARY KEY, vehicle_number VARCHAR(20), owner_name VARCHAR(100), mobile VARCHAR(15), vehicle_type VARCHAR(20), floor_id INT, slot_id INT, staff_id INT, entry_staff_id INT, exit_staff_id INT NULL, entry_time DATETIME, exit_time DATETIME NULL, amount DECIMAL(10,2) DEFAULT 0, status VARCHAR(10));
+INSERT INTO login VALUES (1,'admin','admin123','admin','active'),(2,'staff','staff123','staff','active');
+INSERT INTO staff (login_id,staff_name,mobile,email,joining_date) VALUES (2,'Demo Staff','9000000000','staff@example.com','2026-01-01');
+INSERT INTO floor VALUES (1,'Ground Floor',8,8,'Bike','Active'),(2,'First Floor',8,8,'Car','Active');
+INSERT INTO slot (floor_id,slot_name) VALUES (1,'B1'),(1,'B2'),(1,'B3'),(1,'B4'),(1,'B5'),(1,'B6'),(1,'B7'),(1,'B8'),(2,'C1'),(2,'C2'),(2,'C3'),(2,'C4'),(2,'C5'),(2,'C6'),(2,'C7'),(2,'C8');
+INSERT INTO price (vehicle_type,charge_type,price) VALUES ('Bike','Hourly',10),('Bike','Daily',60),('Car','Hourly',30),('Car','Daily',200);
+CREATE TABLE sessions (id VARCHAR(128) PRIMARY KEY, data TEXT, updated INT);
